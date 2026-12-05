@@ -1,0 +1,13 @@
+name: validate
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B -m unittest discover -s tools -v
+      - name: İçerik kopyası / sır taraması
+        run: |
+          ! zcat index/candidates.jsonl.gz | grep -E 'ghp_|sk-[A-Za-z0-9]{20}|BEGIN (RSA|OPENSSH) PRIVATE KEY'
+          ! grep -E 'ghp_|sk-[A-Za-z0-9]{20}|BEGIN (RSA|OPENSSH) PRIVATE KEY' prompts/prompts_index.jsonl

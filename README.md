@@ -20,7 +20,16 @@ python3 tools/search.py "frontend design" --top 5
 python3 tools/search.py "pine script" --kind prompt --top 5
 python3 tools/search.py "code review" --min-installs 1000
 ```
+Windows'ta `python3` yoksa `python` (veya `py`) kullanın: `python tools/search.py "frontend design" --top 5`. Python 3.8+ yeterli; ek paket gerekmez.
+
 Çıktı: `puan | kurulum | ad | kaynak | skills.sh bağlantısı`. Aday bulduktan sonra `docs/ISLEYIS.md` kapılarından geç.
+
+## Ajanınıza şunu söyleyin
+Depoyu klonlayın (`git clone https://github.com/Slayerdie/skills-katalog`), ajanınıza şu istemi verin:
+
+> `skills-katalog` klasöründe `docs/ISLEYIS.md` dosyasını oku. Şu iş için `tools/search.py` ile en fazla 5 aday bul: "<ihtiyacın tek cümle>". Her aday için kaynak depodaki LICENSE'ı ve SKILL.md'yi oku, ağ/dosya yazma/ücretli çağrı var mı yaz, kurulum yapma, bana özet ver.
+
+Ajan yalnızca aday listesi ve inceleme notu üretir. Kurulum ve kullanım kararı sizindir.
 
 ## Kaynak ve sayılar (04.12.2026)
 - skills.sh genel listesi: **1.015.746 benzersiz kayıt, 152.688 kaynak** birleştirildi; ad bazında **522.967 benzersiz ad** (çoğu çatal/kopya).

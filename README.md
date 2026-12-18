@@ -12,6 +12,7 @@ Yapay zekâ ajanları (Claude Code vb.) için **beceri (skill) ve prompt arama i
 | `tools/search.py` | Yerel arama (ağ yok, kurulum yapmaz) | — |
 | `docs/ISLEYIS.md` | Araştırma → kullanım işleyiş düzeni (kapılar) | — |
 | `docs/OTOMASYON.md` | Yenileme otomasyonu tasarımı | — |
+| `docs/DEGERLENDIRMELER.md` | İncelenen depo/beceri kayıtları ve kararlar | — |
 | `DATA_NOTICE.md` | Veri kaynağı, haklar, sorumluluk reddi | — |
 
 ## Hızlı kullanım

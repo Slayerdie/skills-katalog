@@ -18,3 +18,19 @@
 - **Test kanıtı:** Temiz venv'de `pip install .` → `labdojo --version` (0.1.0), `labdojo check` geçti (cli_guard, cli_core_split, cli_fingerprint, preview), `labdojo workcell` örneği hatasız JSON üretti.
 - **Doğrulanamayanlar:** Simülasyonun fiziksel doğruluğu; 3D panel tarayıcıda açılmadı (sunucu ortamı).
 - **Karar:** ❌ Entegre edilmedi. Yalnızca referans olarak kayıtlı. Ticari olmayan lisans nedeniyle gelir/bağış içeren projelerde kullanılmaz.
+
+---
+
+## tt-a1i/archify — 21.12.2026
+
+- **Kaynak:** https://github.com/tt-a1i/archify (v3.4.0, sabit commit `35b223035dc0f99287838ed3d51f9ac373877ffe`)
+- **Amaç:** Kod deposundan veya dokümandan doğrulanmış, tek dosyalı etkileşimli HTML mimari diyagram (10 tür) ve statik kod analizi (döngüsel bağımlılık, sıkı bağlanma, karmaşık fonksiyon, PR mimari farkı). Ajanlara skill olarak çalışır.
+- **Kapsam:** Python, TS/JS, Java, Go, Rust, C/C++ analizi; Node ≥ 18.
+- **Sınırlar:** Bulgular statik kanıttır, kesin hata değildir; diyagram JSON'unu ajan yazar.
+- **Maliyet:** 0. Ücretli API yok.
+- **Güvenlik:** Ağ izi yalnız güncelleme kontrolü (archify.si; `ARCHIFY_UPDATE_CHECK_DISABLED=1` ile kapanır) ve PR içe aktarımında api.github.com. Telemetri bulunmadı. Üretilen HTML'de dış betik yok.
+- **Lisans:** Apache-2.0 (code-analysis modülü MIT).
+- **Uyum:** Yüksek (idealist-platform: servis/OPS/site kodu), orta (bist-tarama), ilgisiz (Hayat Kimya, 3B).
+- **Test kanıtı:** Ağsız (`unshare -rn`): mini Python örneği 0,9 sn; idealist-platform Python 610 dosya 7,8 sn (528 bulgu: 0 hata, 222 uyarı, 306 bilgi), JS/TS 174 dosya 4,1 sn (381 bulgu: 0 hata, 130 uyarı, 251 bilgi).
+- **Doğrulanamayanlar:** Ajan ile JSON mimari diyagram kalitesi; tarayıcıda görsel inceleme; Windows/macOS davranışı.
+- **Karar:** ✅ İsteğe bağlı araç olarak entegre (sabit sürüm). Kurulum: idealist-platform `tools/archify/kur.sh`.

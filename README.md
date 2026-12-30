@@ -8,6 +8,7 @@ Yapay zekâ ajanları (Claude Code vb.) için **beceri (skill) ve prompt arama i
 | Yol | Ne | Boyut |
 |---|---|---|
 | `index/candidates.jsonl.gz` | Aday beceri indeksi: ad başına en çok kurulan kaynak, kurulum ≥ 50 | 69.332 kayıt · 1,6 MB |
+| `index/degerlendirilenler.jsonl` | Elle değerlendirilen araç ve yetenekler: karar, neden, lisans, sabit commit | 110 kayıt |
 | `prompts/prompts_index.jsonl` | prompts.chat (CC0) komut indeksi: ad + ≤200 karakter açıklama + kayıt no | 2.967 kayıt |
 | `tools/search.py` | Yerel arama (ağ yok, kurulum yapmaz) | — |
 | `docs/ISLEYIS.md` | Araştırma → kullanım işleyiş düzeni (kapılar) | — |
@@ -21,6 +22,8 @@ python3 tools/search.py "frontend design" --top 5
 python3 tools/search.py "pine script" --kind prompt --top 5
 python3 tools/search.py "code review" --min-installs 1000
 ```
+Arama önce değerlendirilmiş kayıtları gösterir (`[KULLANILABILIR]`, `[ARSIV]`), sonra genel indeksi. Elenenler gizlenir; `--hepsi` ile görünür. Genel indeksten kayıt silinmez.
+
 Windows'ta `python3` yoksa `python` (veya `py`) kullanın: `python tools/search.py "frontend design" --top 5`. Python 3.8+ yeterli; ek paket gerekmez.
 
 Çıktı: `puan | kurulum | ad | kaynak | skills.sh bağlantısı`. Aday bulduktan sonra `docs/ISLEYIS.md` kapılarından geç.
